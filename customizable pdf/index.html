@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customizable PDF Editor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .pdf-preview {
+            width: 210mm;
+            min-height: 297mm;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+            background-color: white;
+            margin: 0 auto;
+            padding: 20mm;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .resizable-table {
+            resize: both;
+            overflow: auto;
+            min-width: 100px;
+            min-height: 50px;
+        }
+
+        .draggable {
+            cursor: move;
+            position: relative;
+        }
+
+        .draggable::after {
+            content: "≡";
+            position: absolute;
+            top: 0;
+            right: 0;
+            padding: 2px 5px;
+            background: rgba(0, 0, 0, 0.1);
+            cursor: move;
+        }
+
+        #pdfContainer {
+            overflow: auto;
+            max-height: calc(100vh - 100px);
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .element-controls {
+            display: none;
+            position: absolute;
+            top: -25px;
+            right: 0;
+            background: white;
+            padding: 2px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            z-index: 10;
+        }
+
+        .draggable:hover .element-controls {
+            display: flex;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100">
+    <div class="container mx-auto p-4">
+        <h1 class="text-3xl font-bold text-center mb-6">PDF Customization Tool</h1>
+
+        <div class="flex flex-col lg:flex-row gap-6">
+            <!-- Left Panel - Controls -->
+            <div class="w-full lg:w-1/3 bg-white p-6 rounded-lg shadow-md">
+                <div class="mb-6">
+                    <h2 class="text-xl font-semibold mb-4">Document Settings</h2>
+
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium mb-1">Background Color</label>
+                            <input type="color" id="bgColor" value="#ffffff" class="w-full h-10">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium mb-1">Background Image</label>
+                            <input type="file" id="bgImage" accept="image/*" class="w-full text-sm">
+                            <div class="flex space-x-2 mt-2">
+                                <select id="bgRepeat" class="flex-1 p-2 border rounded">
+                                    <option value="no-repeat">No Repeat</option>
+                                    <option value="repeat">Repeat</option>
+                                    <option value="repeat-x">Repeat X</option>
+                                    <option value="repeat-y">Repeat Y</option>
+                                </select>
+                                <select id="bgSize" class="flex-1 p-2 border rounded">
+                                    <option value="auto">Auto</option>
+                                    <option value="cover">Cover</option>
+                                    <option value="contain">Contain</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium mb-1">Page Margins (mm)</label>
+                            <div class="grid grid-cols-4 gap-2">
+                                <input type="number" id="marginTop" value="20" min="0" class="p-2 border rounded"
+                                    placeholder="Top">
+                                <input type="number" id="marginRight" value="20" min="0" class="p-2 border rounded"
+                                    placeholder="Right">
+                                <input type="number" id="marginBottom" value="20" min="0" class="p-2 border rounded"
+                                    placeholder="Bottom">
+                                <input type="number" id="marginLeft" value="20" min="0" class="p-2 border rounded"
+                                    placeholder="Left">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <h2 class="text-xl font-semibold mb-4">Add Elements</h2>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <button id="addText"
+                            class="bg-blue-500 hover:bg-blue-600 text-white p-2 rounded flex items-center justify-center">
+                            <i class="fas fa-font mr-2"></i> Text
+                        </button>
+                        <button id="addTable"
+                            class="bg-green-500 hover:bg-green-600 text-white p-2 rounded flex items-center justify-center">
+                            <i class="fas fa-table mr-2"></i> Table
+                        </button>
+                        <button id="addImage"
+                            class="bg-purple-500 hover:bg-purple-600 text-white p-2 rounded flex items-center justify-center">
+                            <i class="fas fa-image mr-2"></i> Image
+                        </button>
+                        <button id="addDivider"
+                            class="bg-yellow-500 hover:bg-yellow-600 text-white p-2 rounded flex items-center justify-center">
+                            <i class="fas fa-minus mr-2"></i> Divider
+                        </button>
+                    </div>
+                </div>
+
+                <div id="elementControls" class="hidden">
+                    <h2 class="text-xl font-semibold mb-4">Element Settings</h2>
+
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium mb-1">Font Size</label>
+                            <input type="range" id="fontSize" min="8" max="72" value="14" class="w-full">
+                            <span id="fontSizeValue" class="text-xs">14px</span>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium mb-1">Font Color</label>
+                            <input type="color" id="fontColor" value="#000000" class="w-full h-10">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium mb-1">Background Color</label>
+                            <input type="color" id="elementBgColor" value="#ffffff" class="w-full h-10">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium mb-1">Padding (px)</label>
+                            <div class="grid grid-cols-4 gap-2">
+                                <input type="number" id="paddingTop" value="0" min="0" class="p-2 border rounded"
+                                    placeholder="Top">
+                                <input type="number" id="paddingRight" value="0" min="0" class="p-2 border rounded"
+                                    placeholder="Right">
+                                <input type="number" id="paddingBottom" value="0" min="0" class="p-2 border rounded"
+                                    placeholder="Bottom">
+                                <input type="number" id="paddingLeft" value="0" min="0" class="p-2 border rounded"
+                                    placeholder="Left">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium mb-1">Margin (px)</label>
+                            <div class="grid grid-cols-4 gap-2">
+                                <input type="number" id="marginTopEl" value="0" min="0" class="p-2 border rounded"
+                                    placeholder="Top">
+                                <input type="number" id="marginRightEl" value="0" min="0" class="p-2 border rounded"
+                                    placeholder="Right">
+                                <input type="number" id="marginBottomEl" value="0" min="0" class="p-2 border rounded"
+                                    placeholder="Bottom">
+                                <input type="number" id="marginLeftEl" value="0" min="0" class="p-2 border rounded"
+                                    placeholder="Left">
+                            </div>
+                        </div>
+
+                        <div id="tableControls" class="hidden">
+                            <div class="flex space-x-2 mb-2">
+                                <button id="addRow"
+                                    class="bg-blue-500 hover:bg-blue-600 text-white p-1 rounded text-sm flex-1">
+                                    Add Row
+                                </button>
+                                <button id="addCol"
+                                    class="bg-green-500 hover:bg-green-600 text-white p-1 rounded text-sm flex-1">
+                                    Add Column
+                                </button>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button id="removeRow"
+                                    class="bg-red-500 hover:bg-red-600 text-white p-1 rounded text-sm flex-1">
+                                    Remove Row
+                                </button>
+                                <button id="removeCol"
+                                    class="bg-yellow-500 hover:bg-yellow-600 text-white p-1 rounded text-sm flex-1">
+                                    Remove Column
+                                </button>
+                            </div>
+
+                            <div class="mt-3">
+                                <label class="block text-sm font-medium mb-1">Table Header</label>
+                                <select id="tableHeader" class="w-full p-2 border rounded">
+                                    <option value="none">None</option>
+                                    <option value="top">Top Row</option>
+                                    <option value="left">Left Column</option>
+                                    <option value="both">Both</option>
+                                </select>
+                            </div>
+
+                            <div class="mt-3">
+                                <label class="block text-sm font-medium mb-1">Border Style</label>
+                                <select id="tableBorder" class="w-full p-2 border rounded">
+                                    <option value="1px solid #000000">Solid</option>
+                                    <option value="1px dashed #000000">Dashed</option>
+                                    <option value="1px dotted #000000">Dotted</option>
+                                    <option value="none">None</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-end">
+                            <button id="deleteElement" class="bg-red-500 hover:bg-red-600 text-white p-2 rounded">
+                                <i class="fas fa-trash mr-1"></i> Delete Element
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6">
+                    <button id="exportPdf"
+                        class="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-2 px-4 rounded-lg font-medium">
+                        <i class="fas fa-file-pdf mr-2"></i> Export PDF
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Panel - PDF Preview -->
+            <div class="w-full lg:w-2/3">
+                <div id="pdfContainer">
+                    <div id="pdfPreview" class="pdf-preview">
+                        <!-- PDF content will be added here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // DOM elements
+            const pdfPreview = document.getElementById('pdfPreview');
+            const elementControls = document.getElementById('elementControls');
+            const tableControls = document.getElementById('tableControls');
+            let selectedElement = null;
+
+            // Document settings controls
+            const bgColor = document.getElementById('bgColor');
+            const bgImage = document.getElementById('bgImage');
+            const bgRepeat = document.getElementById('bgRepeat');
+            const bgSize = document.getElementById('bgSize');
+            const marginTop = document.getElementById('marginTop');
+            const marginRight = document.getElementById('marginRight');
+            const marginBottom = document.getElementById('marginBottom');
+            const marginLeft = document.getElementById('marginLeft');
+
+            // Element controls
+            const fontSize = document.getElementById('fontSize');
+            const fontSizeValue = document.getElementById('fontSizeValue');
+            const fontColor = document.getElementById('fontColor');
+            const elementBgColor = document.getElementById('elementBgColor');
+            const paddingTop = document.getElementById('paddingTop');
+            const paddingRight = document.getElementById('paddingRight');
+            const paddingBottom = document.getElementById('paddingBottom');
+            const paddingLeft = document.getElementById('paddingLeft');
+            const marginTopEl = document.getElementById('marginTopEl');
+            const marginRightEl = document.getElementById('marginRightEl');
+            const marginBottomEl = document.getElementById('marginBottomEl');
+            const marginLeftEl = document.getElementById('marginLeftEl');
+
+            // Table controls
+            const addRow = document.getElementById('addRow');
+            const addCol = document.getElementById('addCol');
+            const removeRow = document.getElementById('removeRow');
+            const removeCol = document.getElementById('removeCol');
+            const tableHeader = document.getElementById('tableHeader');
+            const tableBorder = document.getElementById('tableBorder');
+
+            // Add element buttons
+            const addText = document.getElementById('addText');
+            const addTable = document.getElementById('addTable');
+            const addImage = document.getElementById('addImage');
+            const addDivider = document.getElementById('addDivider');
+
+            // Export button
+            const exportPdf = document.getElementById('exportPdf');
+            const deleteElement = document.getElementById('deleteElement');
+
+            // Initialize document settings
+            updateDocumentStyle();
+
+            // Event listeners for document settings
+            bgColor.addEventListener('input', updateDocumentStyle);
+            bgImage.addEventListener('change', function () {
+                const file = this.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function (e) {
+                        pdfPreview.style.backgroundImage = `url(${e.target.result})`;
+                        updateDocumentStyle();
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+            bgRepeat.addEventListener('change', updateDocumentStyle);
+            bgSize.addEventListener('change', updateDocumentStyle);
+            marginTop.addEventListener('change', updateDocumentStyle);
+            marginRight.addEventListener('change', updateDocumentStyle);
+            marginBottom.addEventListener('change', updateDocumentStyle);
+            marginLeft.addEventListener('change', updateDocumentStyle);
+
+            // Event listeners for element controls
+            fontSize.addEventListener('input', function () {
+                fontSizeValue.textContent = `${this.value}px`;
+                if (selectedElement) {
+                    selectedElement.style.fontSize = `${this.value}px`;
+                }
+            });
+            fontColor.addEventListener('input', function () {
+                if (selectedElement) {
+                    selectedElement.style.color = this.value;
+                }
+            });
+            elementBgColor.addEventListener('input', function () {
+                if (selectedElement) {
+                    selectedElement.style.backgroundColor = this.value;
+                }
+            });
+            paddingTop.addEventListener('change', updateElementStyle);
+            paddingRight.addEventListener('change', updateElementStyle);
+            paddingBottom.addEventListener('change', updateElementStyle);
+            paddingLeft.addEventListener('change', updateElementStyle);
+            marginTopEl.addEventListener('change', updateElementStyle);
+            marginRightEl.addEventListener('change', updateElementStyle);
+            marginBottomEl.addEventListener('change', updateElementStyle);
+            marginLeftEl.addEventListener('change', updateElementStyle);
+
+            // Table controls
+            addRow.addEventListener('click', function () {
+                if (selectedElement && selectedElement.tagName === 'TABLE') {
+                    const rowCount = selectedElement.rows.length;
+                    const colCount = selectedElement.rows[0].cells.length;
+                    const newRow = selectedElement.insertRow();
+
+                    for (let i = 0; i < colCount; i++) {
+                        const cell = newRow.insertCell();
+                        cell.contentEditable = true;
+                        cell.innerHTML = 'New Cell';
+                    }
+                }
+            });
+
+            addCol.addEventListener('click', function () {
+                if (selectedElement && selectedElement.tagName === 'TABLE') {
+                    const rows = selectedElement.rows;
+
+                    for (let i = 0; i < rows.length; i++) {
+                        const cell = rows[i].insertCell();
+                        cell.contentEditable = true;
+                        cell.innerHTML = 'New Cell';
+                    }
+                }
+            });
+
+            removeRow.addEventListener('click', function () {
+                if (selectedElement && selectedElement.tagName === 'TABLE' && selectedElement.rows.length > 1) {
+                    selectedElement.deleteRow(selectedElement.rows.length - 1);
+                }
+            });
+
+            removeCol.addEventListener('click', function () {
+                if (selectedElement && selectedElement.tagName === 'TABLE' && selectedElement.rows[0].cells.length > 1) {
+                    const rows = selectedElement.rows;
+
+                    for (let i = 0; i < rows.length; i++) {
+                        rows[i].deleteCell(rows[i].cells.length - 1);
+                    }
+                }
+            });
+
+            tableHeader.addEventListener('change', function () {
+                if (selectedElement && selectedElement.tagName === 'TABLE') {
+                    const rows = selectedElement.rows;
+                    const cols = rows.length > 0 ? rows[0].cells.length : 0;
+
+                    // Reset all cells
+                    for (let i = 0; i < rows.length; i++) {
+                        for (let j = 0; j < rows[i].cells.length; j++) {
+                            rows[i].cells[j].style.fontWeight = 'normal';
+                            rows[i].cells[j].style.backgroundColor = '';
+                        }
+                    }
+
+                    // Apply header style
+                    if (this.value === 'top' || this.value === 'both') {
+                        for (let j = 0; j < cols; j++) {
+                            if (rows.length > 0) {
+                                rows[0].cells[j].style.fontWeight = 'bold';
+                                rows[0].cells[j].style.backgroundColor = '#f3f4f6';
+                            }
+                        }
+                    }
+
+                    if (this.value === 'left' || this.value === 'both') {
+                        for (let i = 0; i < rows.length; i++) {
+                            if (rows[i].cells.length > 0) {
+                                rows[i].cells[0].style.fontWeight = 'bold';
+                                rows[i].cells[0].style.backgroundColor = '#f3f4f6';
+                            }
+                        }
+                    }
+                }
+            });
+
+            tableBorder.addEventListener('change', function () {
+                if (selectedElement && selectedElement.tagName === 'TABLE') {
+                    const rows = selectedElement.rows;
+
+                    for (let i = 0; i < rows.length; i++) {
+                        for (let j = 0; j < rows[i].cells.length; j++) {
+                            rows[i].cells[j].style.border = this.value;
+                        }
+                    }
+
+                    selectedElement.style.borderCollapse = 'collapse';
+                }
+            });
+
+            // Add elements
+            addText.addEventListener('click', function () {
+                const textElement = document.createElement('div');
+                textElement.className = 'draggable p-2 mb-4 border border-dashed border-gray-300';
+                textElement.contentEditable = true;
+                textElement.innerHTML = 'Double click to edit text';
+
+                makeDraggable(textElement);
+                textElement.addEventListener('dblclick', function () {
+                    this.contentEditable = true;
+                    this.focus();
+                });
+
+                textElement.addEventListener('blur', function () {
+                    this.contentEditable = false;
+                });
+
+                textElement.addEventListener('click', function (e) {
+                    if (!this.contentEditable) {
+                        selectElement(this);
+                        e.stopPropagation();
+                    }
+                });
+
+                pdfPreview.appendChild(textElement);
+                selectElement(textElement);
+            });
+
+            addTable.addEventListener('click', function () {
+                const tableElement = document.createElement('table');
+                tableElement.className = 'draggable resizable-table mb-4';
+
+                // Create initial 2x2 table
+                for (let i = 0; i < 2; i++) {
+                    const row = tableElement.insertRow();
+                    for (let j = 0; j < 2; j++) {
+                        const cell = row.insertCell();
+                        cell.contentEditable = true;
+                        cell.innerHTML = 'Cell ' + (i + 1) + '-' + (j + 1);
+                        cell.style.border = '1px solid #000000';
+                        cell.style.padding = '5px';
+                    }
+                }
+
+                makeDraggable(tableElement);
+                tableElement.addEventListener('click', function (e) {
+                    selectElement(this);
+                    e.stopPropagation();
+                });
+
+                pdfPreview.appendChild(tableElement);
+                selectElement(tableElement);
+            });
+
+            addImage.addEventListener('click', function () {
+                const input = document.createElement('input');
+                input.type = 'file';
+                input.accept = 'image/*';
+
+                input.onchange = function (e) {
+                    const file = e.target.files[0];
+                    if (file) {
+                        const reader = new FileReader();
+                        reader.onload = function (event) {
+                            const imgElement = document.createElement('img');
+                            imgElement.src = event.target.result;
+                            imgElement.className = 'draggable max-w-full mb-4';
+                            imgElement.style.maxHeight = '200px';
+
+                            makeDraggable(imgElement);
+                            imgElement.addEventListener('click', function (e) {
+                                selectElement(this);
+                                e.stopPropagation();
+                            });
+
+                            pdfPreview.appendChild(imgElement);
+                            selectElement(imgElement);
+                        };
+                        reader.readAsDataURL(file);
+                    }
+                };
+
+                input.click();
+            });
+
+            addDivider.addEventListener('click', function () {
+                const divider = document.createElement('hr');
+                divider.className = 'draggable border-t-2 border-gray-300 my-4';
+
+                makeDraggable(divider);
+                divider.addEventListener('click', function (e) {
+                    selectElement(this);
+                    e.stopPropagation();
+                });
+
+                pdfPreview.appendChild(divider);
+                selectElement(divider);
+            });
+
+            // Delete element
+            deleteElement.addEventListener('click', function () {
+                if (selectedElement) {
+                    selectedElement.remove();
+                    selectedElement = null;
+                    elementControls.classList.add('hidden');
+                }
+            });
+
+            // Export PDF (simulated - would need a library like jsPDF in a real implementation)
+            exportPdf.addEventListener('click', function () {
+                alert('In a real implementation, this would export to PDF using a library like jsPDF. This is just a demo UI.');
+            });
+
+            // Click on PDF preview to deselect elements
+            pdfPreview.addEventListener('click', function () {
+                if (selectedElement) {
+                    selectedElement.style.outline = 'none';
+                    selectedElement = null;
+                    elementControls.classList.add('hidden');
+                }
+            });
+
+            // Functions
+            function updateDocumentStyle() {
+                pdfPreview.style.backgroundColor = bgColor.value;
+                pdfPreview.style.backgroundRepeat = bgRepeat.value;
+                pdfPreview.style.backgroundSize = bgSize.value;
+                pdfPreview.style.padding = `${marginTop.value}mm ${marginRight.value}mm ${marginBottom.value}mm ${marginLeft.value}mm`;
+            }
+
+            function updateElementStyle() {
+                if (selectedElement) {
+                    selectedElement.style.padding = `${paddingTop.value}px ${paddingRight.value}px ${paddingBottom.value}px ${paddingLeft.value}px`;
+                    selectedElement.style.margin = `${marginTopEl.value}px ${marginRightEl.value}px ${marginBottomEl.value}px ${marginLeftEl.value}px`;
+                }
+            }
+
+            function selectElement(element) {
+                if (selectedElement) {
+                    selectedElement.style.outline = 'none';
+                }
+
+                selectedElement = element;
+                element.style.outline = '2px dashed #3b82f6';
+
+                // Show element controls
+                elementControls.classList.remove('hidden');
+
+                // Update controls with element's current style
+                if (element.style.fontSize) {
+                    fontSize.value = parseInt(element.style.fontSize);
+                    fontSizeValue.textContent = element.style.fontSize;
+                }
+
+                if (element.style.color) {
+                    fontColor.value = rgbToHex(element.style.color);
+                }
+
+                if (element.style.backgroundColor) {
+                    elementBgColor.value = rgbToHex(element.style.backgroundColor);
+                }
+
+                // Padding
+                const padding = window.getComputedStyle(element).padding.split(' ');
+                if (padding.length === 4) {
+                    paddingTop.value = parseInt(padding[0]);
+                    paddingRight.value = parseInt(padding[1]);
+                    paddingBottom.value = parseInt(padding[2]);
+                    paddingLeft.value = parseInt(padding[3]);
+                } else if (padding.length === 2) {
+                    paddingTop.value = parseInt(padding[0]);
+                    paddingRight.value = parseInt(padding[1]);
+                    paddingBottom.value = parseInt(padding[0]);
+                    paddingLeft.value = parseInt(padding[1]);
+                } else if (padding.length === 1) {
+                    paddingTop.value = parseInt(padding[0]);
+                    paddingRight.value = parseInt(padding[0]);
+                    paddingBottom.value = parseInt(padding[0]);
+                    paddingLeft.value = parseInt(padding[0]);
+                }
+
+                // Margin
+                const margin = window.getComputedStyle(element).margin.split(' ');
+                if (margin.length === 4) {
+                    marginTopEl.value = parseInt(margin[0]);
+                    marginRightEl.value = parseInt(margin[1]);
+                    marginBottomEl.value = parseInt(margin[2]);
+                    marginLeftEl.value = parseInt(margin[3]);
+                } else if (margin.length === 2) {
+                    marginTopEl.value = parseInt(margin[0]);
+                    marginRightEl.value = parseInt(margin[1]);
+                    marginBottomEl.value = parseInt(margin[0]);
+                    marginLeftEl.value = parseInt(margin[1]);
+                } else if (margin.length === 1) {
+                    marginTopEl.value = parseInt(margin[0]);
+                    marginRightEl.value = parseInt(margin[0]);
+                    marginBottomEl.value = parseInt(margin[0]);
+                    marginLeftEl.value = parseInt(margin[0]);
+                }
+
+                // Show/hide table controls
+                if (element.tagName === 'TABLE') {
+                    tableControls.classList.remove('hidden');
+                } else {
+                    tableControls.classList.add('hidden');
+                }
+            }
+
+            function makeDraggable(element) {
+                let pos1 = 0, pos2 = 0, pos3 = 0, pos4 = 0;
+
+                element.onmousedown = dragMouseDown;
+
+                function dragMouseDown(e) {
+                    if (e.target.tagName === 'TD' || e.target.tagName === 'TH') return;
+
+                    e = e || window.event;
+                    e.preventDefault();
+
+                    // Get the mouse cursor position at startup
+                    pos3 = e.clientX;
+                    pos4 = e.clientY;
+
+                    document.onmouseup = closeDragElement;
+                    document.onmousemove = elementDrag;
+                }
+
+                function elementDrag(e) {
+                    e = e || window.event;
+                    e.preventDefault();
+
+                    // Calculate the new cursor position
+                    pos1 = pos3 - e.clientX;
+                    pos2 = pos4 - e.clientY;
+                    pos3 = e.clientX;
+                    pos4 = e.clientY;
+
+                    // Set the element's new position
+                    element.style.top = (element.offsetTop - pos2) + 'px';
+                    element.style.left = (element.offsetLeft - pos1) + 'px';
+                    element.style.position = 'absolute';
+                }
+
+                function closeDragElement() {
+                    // Stop moving when mouse button is released
+                    document.onmouseup = null;
+                    document.onmousemove = null;
+                }
+            }
+
+            function rgbToHex(rgb) {
+                // If the color is already in hex format, return it
+                if (rgb.startsWith('#')) return rgb;
+
+                // Extract the RGB values from the string
+                const result = /^rgb\((\d+),\s*(\d+),\s*(\d+)\)$/.exec(rgb);
+                if (!result) return '#000000';
+
+                // Convert each component to hexadecimal
+                const r = parseInt(result[1]).toString(16).padStart(2, '0');
+                const g = parseInt(result[2]).toString(16).padStart(2, '0');
+                const b = parseInt(result[3]).toString(16).padStart(2, '0');
+
+                return `#${r}${g}${b}`;
+            }
+        });
+    </script>
+</body>
+
+</html>

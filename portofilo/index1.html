@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .container {
+  width: 100%;
+  height: 100%;
+}
+
+.container div {
+  position: absolute;
+  height: 196px;
+  width: 132px;
+  background-color: #ebebeb;
+  border: 5px solid #ffffff;
+  border-bottom: 40px solid #ffffff;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  border-radius: 8%;
+  box-shadow: #c7c7c7 -2px 2px 4px;
+  transform-origin: bottom left;
+  scale: 1;
+  transition-duration: 200ms;
+}
+.container div img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.container div:hover {
+  scale: 1.1;
+  
+}
+
+.container div:nth-child(n) {
+  transform: rotate(0deg) translate(0px, -8px);
+}
+
+.container:hover div:nth-child(1) {
+  transform: rotate(-54deg) translate(0px, -30px);
+}
+.container:hover div:nth-child(2) {
+  transform: rotate(-36deg) translate(0px, -8px);
+}
+.container:hover div:nth-child(3) {
+  transform: rotate(-18deg) translate(0px, -8px);
+}
+.container:hover div:nth-child(4) {
+  transform: rotate(0deg) translate(0px, -8px);
+}
+.container:hover div:nth-child(5) {
+  transform: rotate(18deg) translate(0px, -8px);
+}
+.container:hover div:nth-child(6) {
+  transform: rotate(36deg) translate(0px, -8px);
+}
+.container:hover div:nth-child(7) {
+  transform: rotate(54deg) translate(0px, -8px);
+}
+
+    </style>
+</head>
+<body>
+    
+    <div class="container">
+  <div >
+    <img src="love.jpg" alt="">
+  </div>
+  <div>
+    <img src="love.jpg" alt="">
+  </div>
+  <div>
+    <img src="myimage1.jpg" alt="">
+  </div>
+  <div>
+    <img src="my image.jpg" alt="">
+  </div>
+  <div>
+    <img src="love.jpg" alt="">
+  </div>
+  <div>
+    <img src="myimage1.jpg" alt="">
+  </div>
+  <div>
+    <img src="my image.jpg" alt="">
+  </div>
+</div>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+    const book = document.getElementById('myBook');
+    const overlay = document.getElementById('overlay');
+    const body = document.body;
+
+    // Function to open the book
+    function openBook() {
+        book.classList.add('is-open');
+        body.classList.add('book-open'); // Add class to body to show overlay
+    }
+
+    // Function to close the book
+    function closeBook() {
+        book.classList.remove('is-open');
+        body.classList.remove('book-open'); // Remove class from body to hide overlay
+    }
+
+    // Event listener for clicking the book
+    book.addEventListener('click', (event) => {
+        // Prevent the click from propagating to the overlay immediately
+        event.stopPropagation();
+
+        if (book.classList.contains('is-open')) {
+            closeBook();
+        } else {
+            openBook();
+        }
+    });
+
+    // Event listener for clicking the overlay to close the book
+    overlay.addEventListener('click', () => {
+        closeBook();
+    });
+
+    // Optional: Close book if ESC key is pressed
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && book.classList.contains('is-open')) {
+            closeBook();
+        }
+    });
+});
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: black;
+}
+.book {
+  position: relative;
+  border-radius: 10px;
+  width: 180px;
+  height: 250px;
+  background-color: whitesmoke;
+  transform: preserve-3d;
+  perspective: 600px;
+  display: flex; 
+  align-items: center;
+  justify-content: center;
+  color: #000;
+  transition-duration: 0.5s;
+}
+.book img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+}
+
+.cover,
+.inner {
+  top: 0;
+  position: absolute;
+  background-color: lightgray;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.5s;
+  transform-origin: 0;
+  box-shadow: 1px 1px 12px #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.book:hover .cover {
+  transition: all 0.6s;
+  transform: rotatey(-120deg);
+  z-index: -1;
+}
+
+.inner {
+  transform-origin: 100%;
+}
+.inner img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.book:hover .inner {
+
+  transition: all 0.5s;
+  transform: rotateY(120deg);
+  z-index: -1;
+  box-shadow: 1px 1px 20px #000a;
+  object-fit: cover;
+
+}
+

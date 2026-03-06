@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Socialbook - Connect with friends and the world</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <div class="logo">
+                <div class="logo-icon">S</div>
+                <span class="logo-text">ocialbook</span>
+            </div>
+        </div>
+        
+        <div class="header-center">
+            <div class="search-container">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" class="search-input" placeholder="Search">
+            </div>
+        </div>
+        
+        <div class="header-right">
+            <div class="header-icons">
+                <div class="header-icon">
+                    <i class="fas fa-home"></i>
+                </div>
+                <div class="header-icon">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </div>
+                <div class="header-icon">
+                    <i class="fas fa-envelope"></i>
+                    <span class="notification-badge">2</span>
+                </div>
+                <div class="header-icon">
+                    <i class="fas fa-video"></i>
+                </div>
+            </div>
+            <div class="user-profile">
+                <img src="myimage1.jpg" alt="Profile" class="profile-pic">
+                <i class="fas fa-caret-down"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Left Sidebar -->
+        <aside class="left-sidebar">
+            <nav class="sidebar-nav">
+                <ul class="nav-list">
+                    <li class="nav-item active">
+                        <i class="fas fa-newspaper nav-icon"></i>
+                        <span class="nav-text">Latest News</span>
+                    </li>
+                    <li class="nav-item">
+                        <i class="fas fa-user-friends nav-icon"></i>
+                        <span class="nav-text">Friends</span>
+                    </li>
+                    <li class="nav-item">
+                        <i class="fas fa-users nav-icon"></i>
+                        <span class="nav-text">Group</span>
+                    </li>
+                    <li class="nav-item">
+                        <i class="fas fa-shopping-cart nav-icon"></i>
+                        <span class="nav-text">marketplace</span>
+                    </li>
+                    <li class="nav-item">
+                        <i class="fas fa-play nav-icon"></i>
+                        <span class="nav-text">Watch</span>
+                    </li>
+                </ul>
+                
+                <div class="see-more">
+                    <span class="see-more-text">See More</span>
+                </div>
+                
+                <div class="shortcuts-section">
+                    <h3 class="shortcuts-title">Your Shortcuts</h3>
+                    <ul class="shortcuts-list">
+                        <li class="shortcut-item">
+                            <img src="myimage1.jpg" alt="Web Developers" class="shortcut-icon">
+                            <span class="shortcut-text">Web Developers</span>
+                        </li>
+                        <li class="shortcut-item">
+                            <img src="myimage1.jpg" alt="Web Design course" class="shortcut-icon">
+                            <span class="shortcut-text">Web Design course</span>
+                        </li>
+                        <li class="shortcut-item">
+                            <img src="love1.jpg" alt="Full Stack Development" class="shortcut-icon">
+                            <span class="shortcut-text">Full Stack Development</span>
+                        </li>
+                        <li class="shortcut-item">
+                            <img src="love1.jpg" alt="Website Experts" class="shortcut-icon">
+                            <span class="shortcut-text">Website Experts</span>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Stories Section -->
+            <div class="stories-container">
+                <div class="story-item create-story">
+                    <div class="story-bg">
+                        <i class="fas fa-plus story-plus"></i>
+                    </div>
+                    <span class="story-text">Post Story</span>
+                </div>
+                
+                <div class="story-item">
+                    <img src="love1.jpg" alt="Alison" class="story-image">
+                    <div class="story-profile">
+                        <img src="love1.jpg" alt="Alison" class="story-profile-pic">
+                    </div>
+                    <span class="story-name">Alison</span>
+                </div>
+                
+                <div class="story-item">
+                    <img src="myimage1.jpg" alt="Jackson" class="story-image">
+                    <div class="story-profile">
+                        <img src="myimage1.jpg" alt="Jackson" class="story-profile-pic">
+                    </div>
+                    <span class="story-name">Jackson</span>
+                </div>
+                
+                <div class="story-item">
+                    <img src="love1.jpg" alt="Samona" class="story-image">
+                    <div class="story-profile">
+                        <img src="love1.jpg" alt="Samona" class="story-profile-pic">
+                    </div>
+                    <span class="story-name">Samona</span>
+                </div>
+                
+                <div class="story-item">
+                    <img src="myimage1.jpg" alt="John Doe" class="story-image">
+                    <div class="story-profile">
+                        <img src="myimage1.jpg" alt="John Doe" class="story-profile-pic">
+                    </div>
+                    <span class="story-name">John Doe</span>
+                </div>
+            </div>
+
+            <!-- Post Creation -->
+            <div class="post-creation">
+                <div class="post-creation-header">
+                    <img src="myimage1.jpg" alt="John Nicholson" class="post-user-pic">
+                    <input type="text" class="post-input" placeholder="What's on your mind, John?">
+                </div>
+                
+                <div class="post-actions">
+                    <button class="post-action-btn live-video">
+                        <i class="fas fa-video"></i>
+                        <span>Live Video</span>
+                    </button>
+                    <button class="post-action-btn photo-video">
+                        <i class="fas fa-camera"></i>
+                        <span>Photo/Video</span>
+                    </button>
+                    <button class="post-action-btn feeling">
+                        <i class="fas fa-smile"></i>
+                        <span>Feeling/Activity</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- News Feed -->
+            <div class="news-feed">
+                <article class="post">
+                    <div class="post-header">
+                        <img src="myimage1.jpg" alt="John Nicholson" class="post-author-pic">
+                        <div class="post-author-info">
+                            <h4 class="post-author-name">John Nicholson</h4>
+                            <p class="post-time">June 24 2024, 13:40 pm</p>
+                        </div>
+                        <button class="post-options">
+                            <i class="fas fa-ellipsis-h"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="post-content">
+                        <p class="post-text">Subscribe @Easy Tutorials YouTube channel to watch more videos on website development and UI designs. #EasyTutorials #YouTubeChannel</p>
+                        <img src="myimage1.jpg" alt="Post Image" class="post-image">
+                    </div>
+                    
+                    <div class="post-actions-bar">
+                        <button class="post-action like">
+                            <i class="fas fa-thumbs-up"></i>
+                            <span>Like</span>
+                        </button>
+                        <button class="post-action comment">
+                            <i class="fas fa-comment"></i>
+                            <span>Comment</span>
+                        </button>
+                        <button class="post-action share">
+                            <i class="fas fa-share"></i>
+                            <span>Share</span>
+                        </button>
+                    </div>
+                </article>
+            </div>
+        </main>
+
+        <!-- Right Sidebar -->
+        <aside class="right-sidebar">
+            <!-- Events Section -->
+            <div class="events-section">
+                <div class="section-header">
+                    <h3 class="section-title">Events</h3>
+                    <a href="#" class="see-all-link">See All</a>
+                </div>
+                
+                <div class="event-item">
+                    <div class="event-date">
+                        <span class="event-day">18</span>
+                        <span class="event-month">March</span>
+                    </div>
+                    <div class="event-info">
+                        <h4 class="event-title">Social Media</h4>
+                        <p class="event-location">Willson Tech Park</p>
+                        <a href="#" class="event-link">More Info</a>
+                    </div>
+                </div>
+                
+                <div class="event-item">
+                    <div class="event-date">
+                        <span class="event-day">22</span>
+                        <span class="event-month">June</span>
+                    </div>
+                    <div class="event-info">
+                        <h4 class="event-title">Mobile Marketing</h4>
+                        <p class="event-location">Willson Tech Park</p>
+                        <a href="#" class="event-link">More Info</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Advertisement -->
+            <div class="advertisement">
+                <div class="ad-header">
+                    <h3 class="ad-title">Advertisement</h3>
+                    <button class="ad-close">Close</button>
+                </div>
+                <img src="myimage1.jpg" alt="Advertisement" class="ad-image">
+            </div>
+
+            <!-- Conversation -->
+            <div class="conversation-section">
+                <div class="section-header">
+                    <h3 class="section-title">Conversation</h3>
+                    <a href="#" class="hide-chat-link">Hide Chat</a>
+                </div>
+                
+                <div class="contact-list">
+                    <div class="contact-item">
+                        <img src="myimage1.jpg" alt="Alison Mina" class="contact-pic">
+                        <span class="contact-name">Alison Mina</span>
+                        <div class="online-status"></div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <img src="love1.jpg" alt="Jackson Aston" class="contact-pic">
+                        <span class="contact-name">Jackson Aston</span>
+                        <div class="online-status"></div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <img src="love1.jpg" alt="Samona Rose" class="contact-pic">
+                        <span class="contact-name">Samona Rose</span>
+                        <div class="online-status"></div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </div>
+    <!-- Story Creation Modal -->
+    <div id="storyModal" class="modal">
+        <div class="modal-content story-modal">
+            <div class="modal-header">
+                <h2>Create Story</h2>
+                <button class="modal-close" onclick="closeModal('storyModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="story-creation-options">
+                    <div class="story-option" onclick="selectStoryType('text')">
+                        <i class="fas fa-font"></i>
+                        <span>Text Story</span>
+                    </div>
+                    <div class="story-option" onclick="selectStoryType('photo')">
+                        <i class="fas fa-camera"></i>
+                        <span>Photo Story</span>
+                    </div>
+                    <div class="story-option" onclick="selectStoryType('video')">
+                        <i class="fas fa-video"></i>
+                        <span>Video Story</span>
+                    </div>
+                </div>
+                
+                <div id="textStoryCreator" class="story-creator hidden">
+                    <div class="text-story-preview">
+                        <textarea id="storyText" placeholder="What's on your mind?" maxlength="200"></textarea>
+                        <div class="story-background-options">
+                            <div class="bg-option" data-bg="gradient1" style="background: linear-gradient(45deg, #ff6b6b, #4ecdc4);"></div>
+                            <div class="bg-option" data-bg="gradient2" style="background: linear-gradient(45deg, #667eea, #764ba2);"></div>
+                            <div class="bg-option" data-bg="gradient3" style="background: linear-gradient(45deg, #f093fb, #f5576c);"></div>
+                            <div class="bg-option" data-bg="gradient4" style="background: linear-gradient(45deg, #4facfe, #00f2fe);"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="photoStoryCreator" class="story-creator hidden">
+                    <div class="file-upload-area">
+                        <input type="file" id="storyPhoto" accept="image/*" style="display: none;">
+                        <div class="upload-placeholder" onclick="document.getElementById('storyPhoto').click()">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Click to upload photo</p>
+                        </div>
+                        <img id="storyPhotoPreview" class="story-preview-image hidden" alt="Story preview">
+                    </div>
+                    <textarea id="photoStoryCaption" placeholder="Add a caption..." maxlength="100"></textarea>
+                </div>
+                
+                <div id="videoStoryCreator" class="story-creator hidden">
+                    <div class="file-upload-area">
+                        <input type="file" id="storyVideo" accept="video/*" style="display: none;">
+                        <div class="upload-placeholder" onclick="document.getElementById('storyVideo').click()">
+                            <i class="fas fa-video"></i>
+                            <p>Click to upload video</p>
+                        </div>
+                        <video id="storyVideoPreview" class="story-preview-video hidden" controls></video>
+                    </div>
+                    <textarea id="videoStoryCaption" placeholder="Add a caption..." maxlength="100"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeModal('storyModal')">Cancel</button>
+                <button class="btn-primary" onclick="publishStory()">Share Story</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Story Viewer Modal -->
+    <div id="storyViewerModal" class="modal">
+        <div class="modal-content story-viewer">
+            <div class="story-viewer-header">
+                <div class="story-user-info">
+                    <img id="storyUserPic" src="" alt="User" class="story-user-pic">
+                    <div class="story-user-details">
+                        <h4 id="storyUserName"></h4>
+                        <span id="storyTime"></span>
+                    </div>
+                </div>
+                <button class="modal-close" onclick="closeModal('storyViewerModal')">&times;</button>
+            </div>
+            <div class="story-viewer-content">
+                <div id="storyContent"></div>
+                <div class="story-progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+            </div>
+            <div class="story-viewer-controls">
+                <button class="story-nav-btn" onclick="previousStory()">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="story-nav-btn" onclick="nextStory()">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div id="profileModal" class="modal">
+        <div class="modal-content profile-modal">
+            <div class="modal-header">
+                <h2>Profile</h2>
+                <button class="modal-close" onclick="closeModal('profileModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="profile-header">
+                    <div class="profile-cover">
+                        <img id="profileCover" src="love1.jpg" alt="Cover Photo">
+                    </div>
+                    <div class="profile-info">
+                        <img id="profilePicture" src="" alt="Profile Picture" class="profile-picture">
+                        <div class="profile-details">
+                            <h3 id="profileName"></h3>
+                            <p id="profileBio"></p>
+                            <div class="profile-stats">
+                                <span><strong id="friendsCount">1,234</strong> Friends</span>
+                                <span><strong id="followersCount">5,678</strong> Followers</span>
+                            </div>
+                        </div>
+                        <div class="profile-actions">
+                            <button class="btn-primary">Add Friend</button>
+                            <button class="btn-secondary">Message</button>
+                            <button class="btn-secondary">Follow</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="profile-tabs">
+                    <button class="tab-btn active" onclick="showProfileTab('posts')">Posts</button>
+                    <button class="tab-btn" onclick="showProfileTab('about')">About</button>
+                    <button class="tab-btn" onclick="showProfileTab('friends')">Friends</button>
+                    <button class="tab-btn" onclick="showProfileTab('photos')">Photos</button>
+                </div>
+                
+                <div class="profile-content">
+                    <div id="profilePosts" class="tab-content active">
+                        <div class="profile-posts-list">
+                            <!-- Posts will be loaded here -->
+                        </div>
+                    </div>
+                    
+                    <div id="profileAbout" class="tab-content">
+                        <div class="about-section">
+                            <h4>About</h4>
+                            <div class="about-item">
+                                <i class="fas fa-briefcase"></i>
+                                <span>Works at <strong>Tech Company</strong></span>
+                            </div>
+                            <div class="about-item">
+                                <i class="fas fa-graduation-cap"></i>
+                                <span>Studied at <strong>University</strong></span>
+                            </div>
+                            <div class="about-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Lives in <strong>New York, NY</strong></span>
+                            </div>
+                            <div class="about-item">
+                                <i class="fas fa-heart"></i>
+                                <span>Single</span>
+                            </div>
+                            <div class="about-item">
+                                <i class="fas fa-calendar-alt"></i>
+                                <span>Joined <strong>January 2020</strong></span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="profileFriends" class="tab-content">
+                        <div class="friends-grid">
+                            <!-- Friends will be loaded here -->
+                        </div>
+                    </div>
+                    
+                    <div id="profilePhotos" class="tab-content">
+                        <div class="photos-grid">
+                            <!-- Photos will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Post Creation Modal -->
+    <div id="postModal" class="modal">
+        <div class="modal-content post-modal">
+            <div class="modal-header">
+                <h2>Create Post</h2>
+                <button class="modal-close" onclick="closeModal('postModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="post-creator-header">
+                    <img src="myimage1.jpg" alt="Your Profile" class="post-creator-pic">
+                    <div class="post-creator-info">
+                        <h4>Fathalishah</h4>
+                        <select class="privacy-selector">
+                            <option value="public">🌍 Public</option>
+                            <option value="friends">👥 Friends</option>
+                            <option value="private">🔒 Only me</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <textarea id="postContent" placeholder="What's on your mind, John?" rows="4"></textarea>
+                
+                <div class="post-media-preview" id="postMediaPreview"></div>
+                
+                <div class="post-options">
+                    <div class="post-option" onclick="addToPost('photo')">
+                        <i class="fas fa-images" style="color: #45bd62;"></i>
+                        <span>Photo/Video</span>
+                        <input type="file" id="postMedia" accept="image/*,video/*" multiple style="display: none;">
+                    </div>
+                    <div class="post-option" onclick="addToPost('tag')">
+                        <i class="fas fa-user-tag" style="color: #1877f2;"></i>
+                        <span>Tag People</span>
+                    </div>
+                    <div class="post-option" onclick="addToPost('feeling')">
+                        <i class="fas fa-smile" style="color: #f7b928;"></i>
+                        <span>Feeling/Activity</span>
+                    </div>
+                    <div class="post-option" onclick="addToPost('location')">
+                        <i class="fas fa-map-marker-alt" style="color: #f02849;"></i>
+                        <span>Check In</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeModal('postModal')">Cancel</button>
+                <button class="btn-primary" onclick="publishPost()">Post</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Comments Modal -->
+    <div id="commentsModal" class="modal">
+        <div class="modal-content comments-modal">
+            <div class="modal-header">
+                <h2>Comments</h2>
+                <button class="modal-close" onclick="closeModal('commentsModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="comments-list" id="commentsList">
+                    <!-- Comments will be loaded here -->
+                </div>
+                
+                <div class="comment-input-section">
+                    <img src="myimage1.jpg" alt="Your Profile" class="comment-user-pic">
+                    <div class="comment-input-container">
+                        <input type="text" id="commentInput" placeholder="Write a comment...">
+                        <button class="comment-submit-btn" onclick="submitComment()">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+
+    <!-- Friend Requests Modal -->
+    <div id="friendRequestsModal" class="modal">
+        <div class="modal-content friend-requests-modal">
+            <div class="modal-header">
+                <h2>Friend Requests</h2>
+                <button class="modal-close" onclick="closeModal('friendRequestsModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="friend-requests-list" id="friendRequestsList">
+                    <!-- Friend requests will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Messages Modal -->
+    <div id="messagesModal" class="modal">
+        <div class="modal-content messages-modal">
+            <div class="modal-header">
+                <h2>Messages</h2>
+                <button class="modal-close" onclick="closeModal('messagesModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="messages-container">
+                    <div class="conversations-list">
+                        <div class="conversation-search">
+                            <input type="text" placeholder="Search conversations..." class="conversation-search-input">
+                        </div>
+                        <div class="conversations" id="conversationsList">
+                            <!-- Conversations will be loaded here -->
+                        </div>
+                    </div>
+                    <div class="chat-area" id="chatArea">
+                        <div class="chat-placeholder">
+                            <i class="fas fa-comments"></i>
+                            <p>Select a conversation to start messaging</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notifications Dropdown -->
+    <div id="notificationsDropdown" class="notifications-dropdown hidden">
+        <div class="notifications-header">
+            <h3>Notifications</h3>
+            <button class="mark-all-read" onclick="markAllNotificationsRead()">Mark all as read</button>
+        </div>
+        <div class="notifications-list" id="notificationsList">
+            <!-- Notifications will be loaded here -->
+        </div>
+        <div class="notifications-footer">
+            <a href="#" onclick="showAllNotifications()">See all notifications</a>
+        </div>
+    </div>
+
+    <!-- Photo Viewer Modal -->
+    <div id="photoViewerModal" class="modal">
+        <div class="modal-content photo-viewer">
+            <button class="modal-close photo-viewer-close" onclick="closeModal('photoViewerModal')">&times;</button>
+            <div class="photo-viewer-content">
+                <img id="photoViewerImage" src="" alt="Photo">
+                <div class="photo-viewer-controls">
+                    <button class="photo-nav-btn" onclick="previousPhoto()">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="photo-nav-btn" onclick="nextPhoto()">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="modal">
+        <div class="modal-content settings-modal">
+            <div class="modal-header">
+                <h2>Settings</h2>
+                <button class="modal-close" onclick="closeModal('settingsModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="settings-tabs">
+                    <button class="settings-tab-btn active" onclick="showSettingsTab('general')">General</button>
+                    <button class="settings-tab-btn" onclick="showSettingsTab('privacy')">Privacy</button>
+                    <button class="settings-tab-btn" onclick="showSettingsTab('notifications')">Notifications</button>
+                    <button class="settings-tab-btn" onclick="showSettingsTab('account')">Account</button>
+                </div>
+                
+                <div class="settings-content">
+                    <div id="generalSettings" class="settings-tab-content active">
+                        <h4>General Settings</h4>
+                        <div class="setting-item">
+                            <label>Theme</label>
+                            <select id="themeSelector">
+                                <option value="light">Light</option>
+                                <option value="dark">Dark</option>
+                                <option value="auto">Auto</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <label>Language</label>
+                            <select id="languageSelector">
+                                <option value="en">English</option>
+                                <option value="es">Spanish</option>
+                                <option value="fr">French</option>
+                                <option value="de">German</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <label>Auto-play videos</label>
+                            <input type="checkbox" id="autoplayVideos" checked>
+                        </div>
+                    </div>
+                    
+                    <div id="privacySettings" class="settings-tab-content">
+                        <h4>Privacy Settings</h4>
+                        <div class="setting-item">
+                            <label>Who can see your posts?</label>
+                            <select id="postPrivacy">
+                                <option value="public">Everyone</option>
+                                <option value="friends">Friends only</option>
+                                <option value="private">Only me</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <label>Who can send you friend requests?</label>
+                            <select id="friendRequestPrivacy">
+                                <option value="everyone">Everyone</option>
+                                <option value="friends-of-friends">Friends of friends</option>
+                                <option value="none">No one</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <label>Show online status</label>
+                            <input type="checkbox" id="showOnlineStatus" checked>
+                        </div>
+                    </div>
+                    
+                    <div id="notificationSettings" class="settings-tab-content">
+                        <h4>Notification Settings</h4>
+                        <div class="setting-item">
+                            <label>Email notifications</label>
+                            <input type="checkbox" id="emailNotifications" checked>
+                        </div>
+                        <div class="setting-item">
+                            <label>Push notifications</label>
+                            <input type="checkbox" id="pushNotifications" checked>
+                        </div>
+                        <div class="setting-item">
+                            <label>Sound notifications</label>
+                            <input type="checkbox" id="soundNotifications">
+                        </div>
+                    </div>
+                    
+                    <div id="accountSettings" class="settings-tab-content">
+                        <h4>Account Settings</h4>
+                        <div class="setting-item">
+                            <label>Change password</label>
+                            <button class="btn-secondary">Change Password</button>
+                        </div>
+                        <div class="setting-item">
+                            <label>Download your data</label>
+                            <button class="btn-secondary">Download Data</button>
+                        </div>
+                        <div class="setting-item">
+                            <label>Deactivate account</label>
+                            <button class="btn-danger">Deactivate Account</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeModal('settingsModal')">Cancel</button>
+                <button class="btn-primary" onclick="saveSettings()">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Profile Dropdown -->
+    <div id="userProfileDropdown" class="user-profile-dropdown hidden">
+        <div class="profile-dropdown-header">
+            <img src="myimage1.jpg" alt="Profile" class="dropdown-profile-pic">
+            <div class="dropdown-profile-info">
+                <h4>John Nicholson</h4>
+                <p>See your profile</p>
+            </div>
+        </div>
+        <div class="profile-dropdown-menu">
+            <a href="#" onclick="showProfile('john')" class="dropdown-item">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </a>
+            <a href="#" onclick="openModal('settingsModal')" class="dropdown-item">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </a>
+            <a href="#" onclick="showHelp()" class="dropdown-item">
+                <i class="fas fa-question-circle"></i>
+                <span>Help & Support</span>
+            </a>
+            <div class="dropdown-divider"></div>
+            <a href="#" onclick="logout()" class="dropdown-item">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Log Out</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Live Chat Widget -->
+    <div id="liveChatWidget" class="live-chat-widget">
+        <div class="chat-widget-header" onclick="toggleChatWidget()">
+            <div class="chat-widget-info">
+                <img src="love1.jpg" alt="Alison" class="chat-widget-pic">
+                <div class="chat-widget-details">
+                    <h5>Alison Mina</h5>
+                    <span class="online-indicator">Online</span>
+                </div>
+            </div>
+            <button class="chat-widget-toggle">
+                <i class="fas fa-chevron-down"></i>
+            </button>
+        </div>
+        <div class="chat-widget-body">
+            <div class="chat-messages" id="chatWidgetMessages">
+                <div class="chat-message received">
+                    <p>Hey! How are you doing?</p>
+                    <span class="message-time">2:30 PM</span>
+                </div>
+                <div class="chat-message sent">
+                    <p>I'm doing great! Thanks for asking 😊</p>
+                    <span class="message-time">2:32 PM</span>
+                </div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="chatWidgetInput" placeholder="Type a message...">
+                <button onclick="sendChatMessage()">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+ <script src="main.js"></script>
+</body>
+</html>

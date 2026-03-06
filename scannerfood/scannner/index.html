@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriScan - Food Nutrition Scanner</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>NutriScan</h1>
+                    <p>Discover the nutrition facts of any food instantly. Scan barcodes or search by name to make informed dietary choices.</p>
+                </div>
+                <div class="hero-image">
+                    <img src="src/assets/nutrition-hero.jpg" alt="Fresh fruits and vegetables" />
+                </div>
+            </div>
+        </section>
+
+        <!-- Search Section -->
+        <section class="search-section">
+            <div class="search-container">
+                <h2>Search for Food</h2>
+                
+                <!-- Food Name Search -->
+                <div class="search-input-container">
+                    <input 
+                        type="text" 
+                        id="foodSearch" 
+                        placeholder="Enter food name (e.g., banana, coca cola)"
+                        class="search-input"
+                    >
+                    <button id="searchBtn" class="search-btn">Search</button>
+                </div>
+                
+                <!-- Barcode Input -->
+                <div class="barcode-container">
+                    <input 
+                        type="text" 
+                        id="barcodeSearch" 
+                        placeholder="Or enter barcode (e.g., 3017620422003)"
+                        class="barcode-input"
+                    >
+                    <button id="barcodeBtn" class="barcode-btn">Search Barcode</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section class="results-section">
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p>Searching for nutrition information...</p>
+            </div>
+            
+            <div id="results" class="results-container hidden"></div>
+            
+            <div id="error" class="error-message hidden">
+                <p>No results found. Please try a different search term or barcode.</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="main.js"></script>
+</body>
+</html>
